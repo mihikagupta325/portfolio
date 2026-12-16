@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ p.title }} · Mihika Gupta{% endblock %}
+{% block content %}
+{%- set ns = namespace(first=true) -%}
+<div id="detail" class="band">
+ <div class="wrap sheet dsheet">
+  <span class="tape" style="top:-12px;left:8%;transform:rotate(-4deg)" aria-hidden="true"></span>
+  <span class="tape" style="top:-10px;right:8%;transform:rotate(5deg)" aria-hidden="true"></span>
+  <a class="back" href="{{ url_for('home') }}#projects">← All projects</a>
+  <div class="meta">{{ p.meta|join(" · ") }}</div>
+  <div class="dhead"><h1>{{ p.title }}</h1></div>
+  <p class="dsub">{{ p.summary }}</p>
+  <div class="chips">{% for s in p.skills %}<span>{{ s }}</span>{% endfor %}</div>
+  <div class="stats">{% for t in p.stats or [] %}<div><b>{{ t[0] }}</b><span>{{ t[1] }}</span></div>{% endfor %}</div>
+  <div class="dgrid">
+   <div id="d-main">
+   {%- for s in sections %}
+    <section><h3>{{ s.heading }}</h3><p>{{ s.text }}</p>
+    {%- if s.media %}<div class="gal">{% for m in s.media %}{% set first = ns.first %}{% include "_figure.html" %}{% set ns.first = false %}{% endfor %}</div>{% endif %}
+    </section>
+   {%- endfor %}
+   </div>
+   <div id="d-art" class="gal">{% for m in gallery %}{% set first = ns.first %}{% include "_figure.html" %}{% set ns.first = false %}{% endfor %}</div>
+  </div>
+ </div>
+</div>
+{% endblock %}

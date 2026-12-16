@@ -1,0 +1,6 @@
+<div class="imgph pol">{% if first %}<svg class="pclip" style="top:-28px;right:22px;transform:rotate(5deg)" aria-hidden="true"><use href="#clip"/></svg>{% endif %}<div class="ph pic">
+{%- set k = media_kind(m.file) -%}
+{%- if k == "youtube" -%}<a class="yt" href="https://www.youtube.com/watch?v={{ m.file[3:] }}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span><span>Watch on YouTube</span></a>
+{%- elif k == "video" -%}<video src="{{ asset(m.file) }}" poster="{{ asset(poster(m.file)) }}" autoplay muted loop playsinline controls aria-label="{{ m.caption }}"></video>
+{%- else -%}<img src="{{ asset(m.file) }}" alt="{{ m.caption }}">
+{%- endif -%}</div><div class="cap">{{ m.caption }}</div></div>

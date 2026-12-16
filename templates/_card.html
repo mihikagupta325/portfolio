@@ -1,0 +1,10 @@
+<a class="spread sheet" href="{{ url_for('project', project_id=c.id) }}"><span class="tape" aria-hidden="true"></span><div class="top meta"><span>{{ c.card_meta[0] }}</span><span>{{ c.card_meta[1:]|join(" · ") }}</span></div><div><h3>{{ c.title }}</h3><p>{{ c.summary }}</p></div><div class="mos"{% if c.card_stack %} style="grid-template-rows:auto;align-content:center"{% endif %}>
+{%- set multi = c.card_images|length > 1 -%}
+{%- if c.card_images -%}
+{%- for f in c.card_images -%}
+{%- if media_kind(f) == "youtube" -%}<div class="ytt" style="grid-row:span 2;grid-column:1/-1"><span class="play" aria-hidden="true"></span></div>
+{%- else -%}<div style="background-color:{{ c.tones[loop.index0] }};background:#eef0f3 url({{ asset(poster(f)) }}) center/contain no-repeat{% if multi %}{% if c.card_stack %};grid-column:1/-1;grid-row:auto;aspect-ratio:1.6;background-color:#fff{% else %};grid-row:span 2{% endif %}{% endif %}"></div>
+{%- endif -%}
+{%- endfor -%}
+{%- else -%}{% for t in c.tones %}<div style="background-color:{{ t }}"></div>{% endfor %}{%- endif -%}
+</div></a>
