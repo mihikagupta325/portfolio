@@ -1,2 +1,2 @@
-Flask>=3.0
-gunicorn>=22.0
+streamlit>=1.68
+jinja2>=3.1

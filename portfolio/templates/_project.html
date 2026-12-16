@@ -1,8 +1,5 @@
-{% extends "base.html" %}
-{% block title %}{{ p.title }} · Mihika Gupta{% endblock %}
-{% block content %}
 {%- set ns = namespace(first=true) -%}
-<div id="detail" class="band">
+<div id="detail" class="band pview" data-id="{{ p.id }}" style="display:none">
  <div class="wrap sheet dsheet">
   <span class="tape" style="top:-12px;left:8%;transform:rotate(-4deg)" aria-hidden="true"></span>
   <span class="tape" style="top:-10px;right:8%;transform:rotate(5deg)" aria-hidden="true"></span>
@@ -24,4 +21,3 @@
   </div>
  </div>
 </div>
-{% endblock %}

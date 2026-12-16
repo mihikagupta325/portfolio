@@ -8,7 +8,7 @@
 .folder{position:relative;background:var(--grain),var(--fiber),radial-gradient(ellipse at 20% 0,rgba(255,255,255,.35),transparent 60%),linear-gradient(180deg,transparent 85%,rgba(90,75,50,.12)),var(--paper2);border-radius:4px 14px 6px 6px;padding:clamp(16px,3vw,34px);filter:drop-shadow(0 2px 2px rgba(35,32,55,.25)) drop-shadow(0 14px 18px rgba(35,32,55,.22)) drop-shadow(0 34px 50px rgba(35,32,55,.22));transform:rotate(-.6deg)}
 .folder .tab{position:absolute;top:-34px;right:6%;width:min(46%,320px);height:40px;background:var(--grain),var(--fiber),var(--paper2);border-radius:12px 12px 0 0;display:flex;align-items:center;justify-content:center;font:500 15px "Inter Tight",sans-serif;color:#b8b2a6}
 .cover{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.56fr);gap:clamp(16px,3vw,40px);color:var(--ink);transform:rotate(.9deg);padding:clamp(18px,3vw,36px);min-height:min(70vh,560px)}
-.cover::before{content:"";position:absolute;inset:0;z-index:0;background:url(/static/paper.webp) center/100% 100% no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.22)) drop-shadow(0 6px 10px rgba(0,0,0,.14))}
+.cover::before{content:"";position:absolute;inset:0;z-index:0;background:url({{ static }}paper.webp) center/100% 100% no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.22)) drop-shadow(0 6px 10px rgba(0,0,0,.14))}
 .cover .lace{position:absolute;z-index:7;top:clamp(-100px,-7.5vw,-48px);left:clamp(-90px,-6.8vw,-38px);width:clamp(170px,21vw,270px);height:auto;transform:rotate(-14deg);filter:drop-shadow(0 1px 1px rgba(40,35,50,.35)) drop-shadow(1px 4px 5px rgba(40,35,50,.16));pointer-events:none}
 .cover .big{position:relative;margin:clamp(40px,7vw,96px) 0 clamp(60px,8vw,100px)}
 .cover .big .n1,.cover .big .n2{display:block;position:relative;z-index:1}
@@ -36,12 +36,12 @@
   <div class="folder">
    <div class="tab" aria-hidden="true"></div>
    <div class="cover">
-    <img class="lace" src="/static/lace.webp" alt="" aria-hidden="true">
+    <img class="lace" src="{{ static }}lace.webp" alt="" aria-hidden="true">
     <span class="tape" style="bottom:-10px;right:-20px;transform:rotate(-28deg)" aria-hidden="true"></span>
     <div>
      <h1 class="big"><span class="nm"><span class="n1">Mihika</span> <span class="n2">Gupta</span></span><span class="script">Portfolio</span></h1>
     </div>
-    <div class="polaroid"><svg class="cl back" aria-hidden="true"><use href="#clipF"/></svg><div class="pol"><div class="ph"><img src="/static/headshot.jpg" alt="Mihika Gupta"></div><div class="cap">Hi, I'm Mihika!</div></div><svg class="cl front" aria-hidden="true"><use href="#clipB"/></svg></div>
+    <div class="polaroid"><svg class="cl back" aria-hidden="true"><use href="#clipF"/></svg><div class="pol"><div class="ph"><img src="{{ static }}headshot.jpg" alt="Mihika Gupta"></div><div class="cap">Hi, I'm Mihika!</div></div><svg class="cl front" aria-hidden="true"><use href="#clipB"/></svg></div>
     <div class="foot"><span>Carnegie Mellon University</span></div>
    </div>
   </div>
@@ -82,9 +82,9 @@
 .page p{margin:0 0 8px;font-size:15px}
 .page ul{list-style:none;padding:0;margin:0;font-size:14px;columns:2}
 .binder{padding:clamp(16px,2.6vw,34px) clamp(12px,2.2vw,30px);transform:rotate(-.4deg);filter:drop-shadow(0 1px 1px rgba(40,35,50,.25)) drop-shadow(0 12px 20px rgba(40,38,60,.22))}
-.binder::before{content:"";position:absolute;inset:0;z-index:0;background:url(/static/paper.webp) center/100% 100% no-repeat}
+.binder::before{content:"";position:absolute;inset:0;z-index:0;background:url({{ static }}paper.webp) center/100% 100% no-repeat}
 .binder.card2{transform:none}
-.card2::before{background:none;border:var(--lb) solid transparent;border-image:url(/static/doily.webp) 124 fill / var(--lb) stretch}
+.card2::before{background:none;border:var(--lb) solid transparent;border-image:url({{ static }}doily.webp) 124 fill / var(--lb) stretch}
 .binder .page{background:none!important;box-shadow:none!important;border:0!important;z-index:1}
 .binder .rings{display:none}
 .card2{--lb:clamp(48px,6vw,72px);display:block!important;padding:calc(var(--lb) + clamp(14px,2vw,26px)) calc(var(--lb) + clamp(16px,3vw,44px))!important}
@@ -110,7 +110,7 @@
 </style>
 <section class="band" id="about">
  <div class="wrap aboutwrap">
-  <img class="orn o1" src="/static/corner_h.png" alt="" aria-hidden="true"><img class="orn o2" src="/static/corner_h.png" alt="" aria-hidden="true">
+  <img class="orn o1" src="{{ static }}corner_h.png" alt="" aria-hidden="true"><img class="orn o2" src="{{ static }}corner_h.png" alt="" aria-hidden="true">
   <div class="binder card2">
    <h2 class="script t at">About Me</h2>
    <div class="msg">
@@ -158,7 +158,7 @@
 .rgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(22px,3.4vw,44px);align-items:start}
 .rside,.rcol{display:grid;gap:clamp(18px,2.6vw,34px)}
 .rsheet{position:relative;--lb:clamp(46px,5.6vw,66px);padding:calc(var(--lb) + 10px) calc(var(--lb) + 14px)}
-.rsheet::before{content:"";position:absolute;inset:0;border:var(--lb) solid transparent;border-image:url(/static/doily.webp) 124 fill / var(--lb) stretch;filter:drop-shadow(0 1px 1px rgba(40,35,50,.22)) drop-shadow(0 8px 14px rgba(40,38,60,.16))}
+.rsheet::before{content:"";position:absolute;inset:0;border:var(--lb) solid transparent;border-image:url({{ static }}doily.webp) 124 fill / var(--lb) stretch;filter:drop-shadow(0 1px 1px rgba(40,35,50,.22)) drop-shadow(0 8px 14px rgba(40,38,60,.16))}
 .rsheet:nth-child(odd){transform:rotate(-.35deg)}.rsheet:nth-child(even){transform:rotate(.4deg)}
 .rsheet>*{position:relative}
 .rsheet h3{font:400 clamp(36px,4vw,50px)/1 "Pinyon Script",cursive;color:#6b5a96;margin:0 0 10px}
@@ -185,17 +185,28 @@
 </style>
 <section class="band" id="resume">
  <div class="wrap">
-  <div class="ptitle"><h2>Resume</h2><a class="pdf" href="/static/Mihika_Gupta_Resume.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+  <div class="ptitle"><h2>Resume</h2><a class="pdf" href="{{ static }}Mihika_Gupta_Resume.pdf" target="_blank" rel="noopener">Download PDF</a></div>
  </div>
 </section>
 
 </div>
+{% for p, sections, gallery in pages %}{% include "_project.html" %}{% endfor %}
 {% endblock %}
 {% block scripts %}
 <script>
-// Old links like /#robotics still work: send them to the project page.
-const ids={{ project_ids|tojson }};
-const h=location.hash.slice(1);
-if(ids.includes(h))location.replace("/projects/"+h);
+// Single-page navigation: links like #robotics open that project, #about scrolls the home page.
+const home=document.getElementById("home-view"),pages=[...document.querySelectorAll(".pview")];
+function go(id){
+  const page=pages.find(p=>p.dataset.id===id);
+  pages.forEach(p=>p.style.display="none");
+  if(page){home.style.display="none";page.style.display="block";window.scrollTo(0,0);return;}
+  home.style.display="block";
+  const el=id&&id!=="home"&&document.getElementById(id);
+  if(el)el.scrollIntoView();else window.scrollTo(0,0);
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a)return;
+  e.preventDefault();go(a.getAttribute("href").slice(1));
+});
 </script>
 {% endblock %}

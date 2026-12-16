@@ -1,54 +1,40 @@
-# Mihika Gupta — Portfolio (Flask)
+# Mihika Gupta — Portfolio (Streamlit)
 
-My engineering portfolio as a Python web app.
+My engineering portfolio, built in Python and hosted on Streamlit Community Cloud.
+
+## How it works
+
+```
+app.py                  the Streamlit app: renders the site and shows it full-screen
+portfolio/
+  projects.py           ALL the project content: titles, writeups, photos, captions, card order
+  render.py             the pipeline: turns projects.py + templates into the finished page
+  templates/            the page layout (HTML/CSS) as Jinja templates
+static/                 every image, video, and the resume PDF
+.streamlit/config.toml  turns on static file serving + dark theme (required!)
+requirements.txt        streamlit + jinja2
+```
 
 ## Run it on your computer
 
 ```bash
-cd portfolio-app
-python3 -m venv venv
-source venv/bin/activate          # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-python app.py
+streamlit run app.py
 ```
 
-Then open http://127.0.0.1:5000 in your browser.
+## Deploy on Streamlit Community Cloud
 
-## How it's organized
-
-```
-app.py            the web app: the home page (/) and one page per project (/projects/<id>)
-projects.py       ALL the project content: titles, writeups, photos, captions, card order
-templates/
-  base.html       page shell: fonts, styles, nav bar, contact footer
-  home.html       cover, About Me, the project cards, Resume
-  project.html    a single project page
-  _card.html      one project card on the home page
-  _figure.html    one polaroid photo/video with its caption
-static/           every image, video, and the resume PDF
-```
+1. Push this folder to a GitHub repo (make sure `.streamlit/config.toml` is included).
+2. Go to share.streamlit.io → **Create app** → pick the repo, branch `main`, main file `app.py`.
+3. Deploy. Every push to GitHub redeploys automatically.
 
 ## Common edits
 
-- **Change a project's text:** edit it in `projects.py`.
-- **Add a photo:** put the file in `static/`, then add
+- **Change a project's text:** edit `portfolio/projects.py`.
+- **Add a photo:** put it in `static/`, then add
   `{"file": "my_photo.jpg", "caption": "What it shows", "section": "My role"}`
-  to that project's `media` list. `section` is the heading it goes under
-  (or `None` for the gallery at the bottom).
-- **Add a video:** same as a photo, with an `.mp4` file plus a still frame saved
-  as `<name>_poster.jpg` next to it.
-- **Add a project:** copy one of the dicts in `PROJECTS` and change the `id`.
-- **Reorder the cards:** reorder the `PROJECTS` list.
-- **About Me, cover, or resume:** edit `templates/home.html`.
-
-## Put it online
-
-It's ready for hosts that run Python, like Render, Railway or PythonAnywhere.
-
-**Render (free tier):** push this folder to a GitHub repo, then on render.com
-create a new **Web Service** from that repo with
-
-- Build command: `pip install -r requirements.txt`
-- Start command: `gunicorn app:app`
-
-Render gives you a public URL, and you can connect a custom domain in its settings.
+  to that project's `media` list (`section` = the heading it goes under, or `None`
+  for the gallery at the bottom).
+- **Add a video:** same, with an `.mp4` plus a still frame named `<name>_poster.jpg`.
+- **Add/reorder projects:** add or reorder dicts in `PROJECTS`.
+- **About Me, cover, resume section:** `portfolio/templates/site.html`.
